@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektif Informasi Nilai Gizi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <audio id="bg-music" loop>
+        <source src="assets/Bacgsound.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="halaman-utama" class="app-container">
+        <div class="top-controls">
+            <button class="ctrl-btn" id="btn-audio" aria-label="Musik">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="ctrl-btn" id="btn-info" aria-label="Informasi">
+                <span class="info-text">i</span>
+            </button>
+        </div>
+
+        <main class="green-panel">
+            <div class="mascot-container">
+                <img src="assets/Detektif.png" alt="Mascot Detektif" class="mascot-img">
+            </div>
+            <h1 class="game-title">Detektif Informasi<br><span class="highlight">Nilai Gizi</span></h1>
+            <button id="btn-mulai" class="btn-start">Mulai</button>
+        </main>
+    </div>
+
+    <div id="halaman-game" class="app-container halaman-dua" style="display: none;">
+        <div class="top-nav-bar">
+            <div class="nav-kiri">
+                <button class="ctrl-btn" id="btn-audio-2" aria-label="Musik">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button class="ctrl-btn" id="btn-info-2" aria-label="Informasi">
+                    <span class="info-text">i</span>
+                </button>
+            </div>
+
+        <div class="nav-tengah">
+        <h2 class="judul-halaman">Orientasi Masalah</h2>
+        </div>
+
+            <div class="nav-kanan">
+                <button class="ctrl-btn btn-back" id="btn-kembali">BACK</button>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="dialogue-section">
+                <div class="mascot-avatar">
+                    <img src="assets/Detektif.png" alt="Mascot">
+                </div>
+                <div class="dialogue-box">
+                    <h2 class="dialogue-title">Hallo, Sobat Detektif Gizi</h2>
+                    <p class="dialogue-text">Yuk, tonton video berikut dengan saksama untuk memahami permasalahan yang akan kita pelajari!</p>
+                </div>
+            </div>
+
+            <div class="video-container">
+            <iframe 
+            src="https://www.youtube.com/embed/0izDAKxp0ZU?si=9UHsqjcmNVqagUAV"
+            title="YouTube video player" 
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+            </iframe>
+            </div>
+
+            <div class="action-container">
+                <button id="btn-lanjut" class="btn-next">Mulai Penyelidikan Misi ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="halaman-tiga" class="app-container" style="display: none;">
+    
+    <div class="top-nav-bar">
+        <div class="nav-kiri">
+            <button class="ctrl-btn" id="btn-audio-3" aria-label="Musik">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="ctrl-btn" id="btn-info-3" aria-label="Informasi">
+                <span class="info-text">i</span>
+            </button>
+        </div>
+        <div class="nav-tengah">
+            <h2 class="judul-halaman">Pilih Kelompok</h2>
+        </div>
+        <div class="nav-kanan">
+            <button class="ctrl-btn btn-back" id="btn-kembali-ke-2">BACK</button>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        
+        <div class="dialogue-section">
+            <div class="mascot-avatar">
+                <img src="assets/Detektif.png" alt="Mascot Detektif">
+            </div>
+            <div class="dialogue-box">
+                <h2 class="dialogue-title">Sudah Siap Jadi Detektif?</h2>
+                <p class="dialogue-text">Jika sudah, silahkan pilih kelompok yang sesuai ya</p>
+            </div>
+        </div>
+
+        <div class="panel-kelompok">
+            <div class="grid-kelompok">
+                <button class="btn-kelompok" data-kelompok="1">
+                    <img src="assets/Detektif.png" alt="Icon" class="icon-btn">
+                    <span>Kelompok 1</span>
+                </button>
+                <button class="btn-kelompok" data-kelompok="4">
+                    <img src="assets/Detektif.png" alt="Icon" class="icon-btn">
+                    <span>Kelompok 4</span>
+                </button>
+                <button class="btn-kelompok" data-kelompok="2">
+                    <img src="assets/Detektif.png" alt="Icon" class="icon-btn">
+                    <span>Kelompok 2</span>
+                </button>
+                <button class="btn-kelompok" data-kelompok="3">
+                    <img src="assets/Detektif.png" alt="Icon" class="icon-btn">
+                    <span>Kelompok 3</span>
+                </button>
+                <button class="btn-kelompok btn-tengah" data-kelompok="5">
+                    <img src="assets/Detektif.png" alt="Icon" class="icon-btn">
+                    <span>Kelompok 5</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="halaman-empat" class="app-container" style="display: none;">
+    
+    <div class="top-nav-bar">
+        <div class="nav-kiri"></div>
+        <div class="nav-tengah">
+            <h2 class="judul-halaman" id="teks-judul-kelompok">Misi Kelompok</h2>
+        </div>
+        <div class="nav-kanan">
+            <button class="ctrl-btn btn-back" id="btn-kembali-ke-3">BACK</button>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="buku-kasus">
+            <div class="stempel-rahasia">RAHASIA</div>
+            
+            <h3 class="sub-judul-kasus">🕵️‍♂️ Laporan Situasi:</h3>
+            
+            <p id="teks-isi-masalah" class="teks-misi-detektif">
+                [Teks kasus akan muncul di sini...]
+            </p>
+
+            <div class="action-container">
+                <button class="btn-next" id="btn-mulai-diskusi">Mulai Analisis ➔</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

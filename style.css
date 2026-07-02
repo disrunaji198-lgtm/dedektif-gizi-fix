@@ -1,0 +1,472 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Container Utama */
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('assets/Background\ \(2\).jpg') no-repeat center center;
+    background-size: cover;
+    padding: 20px;
+}
+
+/* Tombol Kontrol Kanan Atas */
+.top-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+}
+
+.ctrl-btn {
+    width: 45px;
+    height: 45px;
+    background-color: #ff9f43; /* Warna orange hangat */
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    transition: transform 0.1s ease;
+}
+
+.ctrl-btn:active {
+    transform: scale(0.9);
+}
+
+.info-text {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'serif'; /* Agar huruf 'i' terlihat formal */
+}
+
+/* Panel Hijau Tengah */
+.green-panel {
+    background:transparent; /* Putih transparan */
+    backdrop-filter: blur(5px); /* Efek blur ala kaca */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+/* Maskot */
+.mascot-container {
+    width: 200px;
+    height: 200px;
+}
+
+.mascot-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: mengapung 3s ease-in-out infinite;
+}
+
+
+/* Teks Judul dengan Efek Tebal */
+.game-title {
+    color: #ff9f43; /* Warna Orange */
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    /* Trik CSS untuk membuat border text putih tebal (Stroke) */
+    text-shadow: 
+        -3px -3px 0 #fff,  
+         3px -3px 0 #fff,
+        -3px  3px 0 #fff,
+         3px  3px 0 #fff,
+         4px  4px 0px rgba(0,0,0,0.15);
+         
+}
+
+/* Tombol Mulai */
+.btn-start {
+    background-color: #ff9f43;
+    color: white;
+    border: 3px solid #ffffff;
+    border-radius: 15px;
+    padding: 12px 40px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #d35400; /* Efek 3D Tebal di bawah tombol */
+    transition: all 0.1s ease;
+    width: 60%;
+    max-width: 300px;
+}
+
+.btn-start:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0px #d35400;
+}
+
+.app-container {
+    width: 100%;
+    height: 100vh;           /* Mengunci tinggi web pas seukuran layar monitor */
+    display: flex;
+    flex-direction: column;  /* Menyusun navbar atas dan konten bawah secara vertikal */
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Mengatur background khusus Halaman 2 */
+#halaman-game {
+    background-image: url('assets/Background.jpg'); /* Ganti sesuai nama file gambar Anda */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Area Konten Mandiri yang Dapat Di-scroll */
+.content-wrapper {
+    flex: 1;
+    overflow-y: auto;        /* Otomatis memunculkan scrollbar jika elemen melebihi tinggi layar */
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 50px;    /* Memberikan ruang napas di bawah tombol */
+}
+
+/* ============================================================
+   KOMPONEN NAVIGASI & DIALOG
+   ============================================================ */
+/* 1. MENGATUR POSISI TOMBOL (KIRI & KANAN) */
+.top-nav-bar {
+    display: flex;
+    justify-content: space-between; /* KUNCI: Mendorong elemen ke ujung kiri dan ujung kanan */
+    align-items: center;            /* Memastikan tombol sejajar rapi di tengah secara vertikal */
+    width: 100%;                    /* Memaksa lebar navigasi penuh dari ujung ke ujung */
+    padding: 20px 25px;
+    box-sizing: border-box;         /* Mencegah padding membuat kotak melebihi layar */
+    z-index: 10;
+}
+
+.nav-kiri {
+    display: flex;
+    gap: 15px; /* Memberi jarak antara tombol Audio dan tombol Info */
+}
+
+/* 2. MENGUBAH WARNA TEKS TOMBOL BACK MENJADI PUTIH */
+.btn-back {
+    border-radius: 20px;
+    width: auto;
+    padding: 0 20px;
+    color: white !important; /* KUNCI: '!important' memaksa teks berubah menjadi putih */
+    font-family: 'Fredoka', sans-serif; /* Opsional: Menyesuaikan font agar lebih serasi */
+    font-size: 1rem;
+}
+
+.dialogue-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 700px;
+    margin: 10px auto 20px auto;
+}
+.mascot-avatar img {
+    width: 100px;
+    height: 100px;
+}
+.dialogue-box {
+    background-color: rgba(39, 174, 96, 0.9);
+    padding: 15px 20px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Mengatur ukuran teks JUDUL di dalam kotak hijau ("Hallo, Sobat Detektif Gizi") */
+.dialogue-title {
+    font-size: 1rem;       /* Ubah angka ini (misal ke 1.1rem atau 1rem) jika ingin lebih kecil lagi */
+    margin-top: 0;
+    margin-bottom: 2px;      /* Jarak antara judul dan teks di bawahnya */
+    color: orange;
+}
+
+/* Mengatur ukuran teks PENJELASAN di dalam kotak hijau */
+.dialogue-text {
+    font-size: 0.7rem;       /* Mengurangi ukuran huruf teks penjelasan agar lebih kecil dan rapi */
+    line-height: 1.4;        /* Mengatur jarak antar baris teks agar tidak terlalu rapat dan nyaman dibaca */
+    margin: 0;
+}
+
+/* ============================================================
+   OTOMATISASI RASIO VIDEO YOUTUBE (16:9 RESPONSIVE)
+   ============================================================ */
+.video-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    aspect-ratio: 16 / 9;     /* Menjaga perbandingan video sempurna tanpa celah putih */
+    background-color: #000;
+    border: 4px solid #ff9f43;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ============================================================
+   TOMBOL GAME JELAJAH (NEXT BUTTON)
+   ============================================================ */
+.action-container {
+    text-align: center;
+    margin-top: 25px;
+}
+.btn-next, .btn-start {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    background-color: #2ecc71;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #27ae60;
+    transition: all 0.1s ease;
+}
+.btn-next:hover { background-color: #2cae66; }
+.btn-next:active {
+    box-shadow: 0 2px 0 #27ae60;
+    transform: translateY(4px);
+}
+
+
+#halaman-tiga{
+    background-image: url('assets/Background.jpg'); /* Ganti sesuai nama file gambar Anda */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ============================================================
+   KUSTOMISASI SCROLLBAR INTERNAL (TEMA GAME ORANGE)
+   ============================================================ */
+.content-wrapper::-webkit-scrollbar { width: 10px; }
+.content-wrapper::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
+.content-wrapper::-webkit-scrollbar-thumb {
+    background-color: #ff9f43;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+.content-wrapper::-webkit-scrollbar-thumb:hover { background-color: #e67e22; }
+
+.mission-placeholder { color: white; font-size: 1.2rem; margin-top: 20px; }
+
+/* ORIENTASI MASALAH */
+/* Mengatur agar teks judul tepat di tengah */
+.nav-tengah {
+    flex: 1;             /* Memberikan ruang fleksibel agar teks bisa di tengah */
+    text-align: center;  /* Memastikan teks rata tengah */
+}
+
+.judul-halaman {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;   /* Ukuran huruf judul */
+    color: white;
+    margin: 0;
+    font-weight: 700;
+    text-transform: uppercase; /* Membuat huruf kapital agar lebih tegas */
+    letter-spacing: 1px;
+    
+    /* Efek bayangan teks agar lebih terbaca di background gambar */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Penyesuaian Responsif untuk HP Android */
+@media (max-width: 480px) {
+    .judul-halaman {
+        font-size: 1rem; /* Ukuran lebih kecil di HP agar tidak menabrak tombol */
+    }
+}
+
+/* Container Utama Panel Kelompok (Kotak Putih dengan Border Orange) */
+.panel-kelompok {
+    background-color: white;
+    border: 4px solid #ff9f43; /* Sesuai warna border orange di prototipe Anda */
+    border-radius: 25px;
+    padding: 25px 15px;
+    max-width: 650px;
+    margin: 15px auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Mengatur Grid Tombol (Otomatis Terbagi 2 Kolom Sejajar) */
+.grid-kelompok {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 35px;           /* Menaikkan jarak antar tombol (Baris x Kolom) */
+    justify-items: center;
+    padding: 10px 20px;       /* Memberikan ruang di dalam kotak putih agar ikon luar tidak terpotong */
+}
+
+/* Desain Dasar Tombol Kelompok Hijau Gajah */
+.btn-kelompok {
+    position: relative;       /* KUNCI 1: Menjadi patokan koordinat untuk ikon yang melayang */
+    overflow: visible;        /* KUNCI 2: Mengizinkan ikon detektif tembus keluar dari tombol */
+    
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Membuat teks rata kiri setelah ikon */
+    padding-left: 55px;       /* KUNCI 3: Memberikan ruang kosong di kiri agar teks tidak tertabrak ikon */
+    height: 55px;             /* Mengunci tinggi tombol agar seragam */
+    
+    background-color: #2cae66;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 220px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #1e7544;
+    transition: all 0.1s ease;
+    box-sizing: border-box;   /* Menghitung padding masuk ke dalam ukuran total lebar */
+}
+
+/* Mengatur Icon Kecil di Dalam Tombol Kelompok */
+.icon-btn {
+    position: absolute;       /* KUNCI 4: Melepas ikon dari barisan biasa agar bisa digeser bebas */
+    left: -20px;              /* KUNCI 5: Nilai minus menggeser ikon ke kiri MENEMBUS keluar tombol */
+    top: 50%;                 /* KUNCI 6: Menaruh titik atas ikon tepat di tengah tinggi tombol */
+    transform: translateY(-50%); /* KUNCI 7: Menyempurnakan posisi ikon agar pas di tengah secara vertikal */
+    
+    width: 65px;              /* KUNCI 8: Memperbesar ukuran ikon detektif */
+    height: 65px;             /* Ukuran tinggi dibuat lebih besar dari tinggi tombol (55px) */
+    object-fit: contain;
+    z-index: 2;               /* Memastikan gambar ikon berada di lapisan paling depan menutupi border */
+}
+
+/* Khusus Tombol Kelompok 5 agar berada di posisi tengah bawah */
+.btn-tengah {
+    grid-column: span 2; /* Memaksa tombol kelompok 5 memakan ruang 2 kolom agar bisa di tengah */
+    max-width: 220px;
+}
+
+/* Efek Animasi Klik Tombol Membal (Khas Mobile Game) */
+.btn-kelompok:active {
+    box-shadow: 0 1px 0 #1e7544;
+    transform: translateY(4px);
+}
+
+/* Penyesuaian Ukuran di Layar HP Android (Sangat Penting untuk Mobile Web) */
+@media (max-width: 480px) {
+    .grid-kelompok {
+        gap: 12px; /* Memperkecil jarak antar tombol di HP agar tidak sesak */
+    }
+    .btn-kelompok {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+    .icon-btn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .btn-kelompok {
+        height: 48px;         /* Tombol sedikit lebih ramping di HP */
+        padding-left: 45px;   /* Jarak teks menyesuaikan */
+        font-size: 0.9rem;
+    }
+    .icon-btn {
+        width: 55px;          /* Ikon mengecil sedikit di HP tapi tetap pop-out */
+        height: 55px;
+        left: -15px;          /* Pergeseran keluar disesuaikan */
+    }
+    .grid-kelompok {
+        gap: 20px 25px;       /* Jarak grid lebih rapat di layar HP */
+    }
+}
+
+/* ============================================================
+   HALAMAN 4: GAYA BUKU KASUS (MAP DOKUMEN DETEKTIF)
+   ============================================================ */
+.buku-kasus {
+    background-color: #fdfae5; /* Warna kertas agak kekuningan */
+    border: 3px solid #bdc3c7;
+    border-radius: 10px;
+    padding: 30px 25px;
+    max-width: 600px;
+    margin: 20px auto;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    /* Motif garis-garis kertas buku tulis */
+    background-image: repeating-linear-gradient(transparent, transparent 29px, #bdc3c7 30px);
+    background-attachment: local;
+}
+
+/* Stempel Rahasia di pojok dokumen */
+.stempel-rahasia {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #e74c3c;
+    border: 3px solid #e74c3c;
+    padding: 5px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transform: rotate(15deg);
+    opacity: 0.8;
+}
+
+.sub-judul-kasus {
+    font-family: 'Fredoka', sans-serif;
+    color: #2c3e50;
+    margin-top: 0;
+    font-size: 1.3rem;
+    background-color: rgba(253, 250, 229, 0.9);
+    display: inline-block;
+    padding-right: 10px;
+}
+
+.teks-misi-detektif {
+    font-family: Arial, sans-serif; /* Font standar agar mudah dibaca sebagai dokumen */
+    font-size: 1.1rem;
+    color: #34495e;
+    line-height: 1.6;
+    margin-top: 15px;
+    background-color: rgba(253, 250, 229, 0.7); /* Agar tulisan tidak terlalu tertimpa garis */
+    padding: 5px;
+}
