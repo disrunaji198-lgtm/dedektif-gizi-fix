@@ -470,3 +470,64 @@ body, html {
     background-color: rgba(253, 250, 229, 0.7); /* Agar tulisan tidak terlalu tertimpa garis */
     padding: 5px;
 }
+
+/* ============================================================
+   TAMPILAN MOBILE / HP (Maksimal lebar layar 768px)
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    
+    /* 1. Memperbaiki Navigasi Atas agar tidak berdesakan */
+    .top-nav-bar {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .judul-halaman {
+        font-size: 1.2rem; /* Mengecilkan teks judul sedikit */
+        text-align: center;
+    }
+
+    /* 2. Memperbaiki Maskot & Kotak Percakapan yang Bertumpuk */
+    /* Ubah class ini sesuai dengan wadah (container) yang membungkus gambar dan kotak teks hijau Anda */
+    .maskot-container {
+        display: flex;
+        flex-direction: column; /* Ini kunci utamanya: Ubah baris jadi kolom (atas-bawah) */
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    /* Jarak antara karakter dan kotak percakapan */
+    .kotak-percakapan {
+        margin-left: 0; /* Menghilangkan dorongan dari kiri */
+        margin-top: -15px; /* Sedikit dinaikkan agar seolah menempel dengan karakter */
+        width: 90%;
+        text-align: center;
+        border-radius: 15px;
+    }
+
+    /* 3. Memperbaiki Kotak Tombol Kelompok */
+    .kotak-kelompok {
+        width: 95%; /* Jangan biarkan kotak putih mentok pinggir layar */
+        padding: 20px 10px;
+        margin: 20px auto;
+    }
+
+    /* 4. Menyesuaikan Grid Tombol Kelompok */
+    .grid-kelompok {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Memastikan tetap 2 kolom di HP */
+        gap: 10px;
+    }
+
+    /* Memastikan tombol kelompok 5 tetap penuh di bawah */
+    .btn-kelompok-5 {
+        grid-column: 1 / -1; 
+    }
+}
+
+/* Khusus untuk layar HP yang sangat kecil (seperti iPhone SE / layar 360px ke bawah) */
+@media screen and (max-width: 400px) {
+    .grid-kelompok {
+        grid-template-columns: 1fr; /* Ubah jadi 1 kolom saja (berbaris ke bawah semua) agar teks tidak terpotong */
+    }
+}
